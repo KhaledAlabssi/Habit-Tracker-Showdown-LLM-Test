@@ -7,7 +7,7 @@ Five local LLMs and one frontier model were each given the **exact same prompt, 
 | Model | Type | Score /30 | Time | Total tokens | Gen speed (t/s) | VRAM |
 |---|---|---|---|---|---|---|
 | Claude Opus 5 *(reference)* | Cloud | 30/30 | 14 min | 47k | — | — |
-| Qwen 3.6 27B | Local | 20/30 | 7 min | 30.234 | 50 | 40 GB |
+| Qwen 3.6 35B A3B | Local | 20/30 | 7 min | 30.234 | 50 | 40 GB |
 | Qwen 3.6 27B | Local | 27/30 | 6 min | 22.123 | 22 | 40 GB |
 | Gemma 4 12B | Local | 15/30 | 18 min | 28.842 | 25 | 20 GB |
 | Gemma 4 26B (A4B) | Local | 0/30 | 5 min | 25.321 | 55 | 32 GB |
