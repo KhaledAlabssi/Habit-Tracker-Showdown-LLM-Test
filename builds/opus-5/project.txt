@@ -1,0 +1,70 @@
+Build a personal habit tracker as a single-page web app using vanilla HTML,
+CSS, and JavaScript only (no React, Vue, Svelte, etc.).
+
+Goal:
+A small but complete habit tracker someone could use daily. Prioritize working
+features and clear UX over visual flair.
+
+Technical requirements:
+- Vanilla HTML/CSS/JS only.
+- Runs locally without a backend: open index.html or use a minimal dev server.
+- Persist all data in localStorage.
+- README with: how to run, feature list, brief file/structure notes.
+
+Core features:
+1. Add habit
+   - Fields: name (required), colour (chosen from a fixed palette you define),
+     target days per week (required, integer 1–7).
+   - Validate input: reject empty name, duplicate names, and out-of-range
+     targets with visible error feedback.
+2. Daily check-off grid
+   - Show each habit as a row with the last 14 days as cells (today rightmost).
+   - Click a cell to toggle done/not-done for that habit on that day.
+   - Future days cannot be toggled.
+3. Edit and delete
+   - Edit habit name, colour, and target in place (modal or inline).
+   - Delete with confirmation; deletion removes its history.
+4. Streaks & summary
+   - Per habit: current streak (consecutive days done, ending today or
+     yesterday — document your rule in the README) and completion count for
+     the current week vs. target (e.g. "3/5 this week").
+   - Overall summary: total check-offs this week across all habits.
+   - All numbers update immediately when cells are toggled.
+5. Filters
+   - Filter habits by colour.
+   - Toggle to show only habits behind on their weekly target.
+   - Filters combine.
+6. Theme
+   - Dark/light mode toggle, persisted across reloads.
+
+UX expectations:
+- Clear empty state when no habits exist.
+- Today's column visually distinguished.
+- Readable on a desktop browser; mobile-perfect design not required.
+
+Code quality expectations:
+- Split logic across files or clear sections (storage, render, streak logic,
+  filters) — not one 400-line script.
+- No dead UI: every visible control must work.
+
+Scope guidance:
+- Do NOT build: accounts, backend, reminders/notifications, charts libraries,
+  or data export.
+- No npm runtime dependencies; dev-server-only deps are fine.
+
+Deliverables:
+- All source files, README with run instructions, app works end-to-end
+  without manual code edits.
+
+Note: You may not have access to a browser, dev server, or vision tools — do
+not rely on running or visually inspecting the app. Validate by reading and
+reasoning about the code.
+
+Before finishing, review the code to confirm:
+- Add habit validates name, duplicates, and target with visible errors
+- 14-day grid toggles correctly; future days blocked; state persists
+- Streak and weekly-count logic derive from stored data and update on toggle
+- Colour filter and behind-target filter combine in the filtering logic
+- Edit and delete (with confirmation) are wired
+- Dark/light mode persists to localStorage
+- README includes run instructions, feature list, and the documented streak rule

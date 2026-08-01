@@ -1,0 +1,502 @@
+:root {
+  --bg: #f5f5f7;
+  --bg-card: #ffffff;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --border: #d2d2d7;
+  --primary: #007aff;
+  --primary-hover: #005ecb;
+  --danger: #ff3b30;
+  --danger-hover: #e5352b;
+  --success: #34c759;
+  --cell-done: #34c759;
+  --cell-done-text: #ffffff;
+  --cell-today: #007aff;
+  --cell-bg: #e8e8ed;
+  --cell-future: #f0f0f3;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --modal-bg: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] {
+  --bg: #1c1c1e;
+  --bg-card: #2c2c2e;
+  --text: #f5f5f7;
+  --text-muted: #a1a1a6;
+  --border: #3a3a3c;
+  --primary: #0a84ff;
+  --primary-hover: #409cff;
+  --danger: #ff453a;
+  --danger-hover: #ff6961;
+  --success: #30d158;
+  --cell-done: #30d158;
+  --cell-done-text: #000000;
+  --cell-today: #0a84ff;
+  --cell-bg: #3a3a3c;
+  --cell-future: #2c2c2e;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --modal-bg: rgba(0, 0, 0, 0.6);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--cell-bg);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--border);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-hover);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--cell-bg);
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+}
+
+.app-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+section {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* Add Form */
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 150px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary);
+}
+
+.error-message {
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 1.1em;
+  margin-top: 2px;
+}
+
+/* Colour Palette */
+.colour-palette {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.colour-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s;
+}
+
+.colour-swatch:hover {
+  transform: scale(1.15);
+}
+
+.colour-swatch.selected {
+  border-color: var(--text);
+  transform: scale(1.15);
+}
+
+/* Filters */
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.colour-filter {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.colour-filter .colour-swatch {
+  width: 22px;
+  height: 22px;
+}
+
+.toggle-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-filter input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+/* Summary */
+.summary-section p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Habits Grid */
+.habits-container {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  column-gap: 12px;
+}
+
+.day-headers {
+  display: flex;
+  gap: 4px;
+  grid-column: 2;
+}
+
+.day-header {
+  width: 32px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.day-header.today-header {
+  color: var(--cell-today);
+}
+
+.habit-row {
+  display: contents;
+}
+
+.habit-info {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  grid-column: 1;
+}
+
+.habit-row:last-child .habit-info {
+  border-bottom: none;
+}
+
+.habit-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.habit-stats {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.habit-grid {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  grid-column: 2;
+  justify-content: flex-end;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  grid-column: 3;
+  padding: 10px 0;
+  flex-shrink: 0;
+}
+
+.habit-cell {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--cell-bg);
+  cursor: default;
+  transition: background-color 0.1s, transform 0.1s;
+  position: relative;
+}
+
+.habit-cell.done {
+  background: var(--cell-done);
+}
+
+.habit-cell.done .cell-check {
+  display: block;
+}
+
+.cell-check {
+  display: none;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--cell-done-text);
+  font-weight: 700;
+}
+
+.habit-cell.today {
+  border: 2px solid var(--cell-today);
+  box-shadow: 0 0 0 1px var(--cell-today);
+}
+
+.habit-cell.future {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.habit-cell:not(.future):not(.done):hover {
+  background: var(--border);
+  cursor: pointer;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.habit-actions .btn {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+/* Day Headers */
+.day-headers {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  justify-content: flex-end;
+}
+
+.day-header {
+  width: 32px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.day-header.today-header {
+  color: var(--cell-today);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state p {
+  font-size: 1.1rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 440px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal h2 {
+  margin-bottom: 16px;
+}
+
+.edit-form .form-group {
+  margin-bottom: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* Confirm Dialog */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--modal-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.confirm-dialog {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-dialog p {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.confirm-dialog .modal-actions {
+  justify-content: center;
+}

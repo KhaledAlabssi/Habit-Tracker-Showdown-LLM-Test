@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-mode">
+    <header>
+        <h1>Habit Tracker</h1>
+        <button id="theme-toggle">Toggle Theme</button>
+    </header>
+
+    <main>
+        <section id="summary-section">
+            <div id="overall-summary">Total check-offs this week: 0</div>
+        </section>
+
+        <section id="controls">
+            <div class="add-habit-form">
+                <input type="text" id="habit-name" placeholder="Habit Name" required>
+                <select id="habit-color">
+                    <option value="#ff5733">Red</option>
+                    <option value="#33ff57">Green</option>
+                    <option value="#3357ff">Blue</option>
+                    <option value="#f3ff33">Yellow</option>
+                    <option value="#ff33f3">Pink</option>
+                </select>
+                <input type="number" id="habit-target" min="1" max="7" placeholder="Target (1-7)">
+                <button id="add-habit-btn">Add Habit</button>
+                <div id="error-message" class="error"></div>
+            </div>
+
+            <div class="filters">
+                <select id="filter-color">
+                    <option value="all">All Colors</option>
+                    <option value="#ff5733">Red</option>
+                    <option value="#33ff57">Green</option>
+                    <option value="#3357ff">Blue</option>
+                    <option value="#f3ff33">Yellow</option>
+                    <option value="#ff33f3">Pink</option>
+                </select>
+                <label>
+                    <input type="checkbox" id="filter-behind"> Show behind target
+                </label>
+            </div>
+        </section>
+
+        <section id="habit-grid">
+            <!-- Habits will be rendered here -->
+        </section>
+    </main>
+
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/storage.js"></script>
+    <script type="module" src="js/habits.js"></script>
+    <script type="module" src="js/renderer.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

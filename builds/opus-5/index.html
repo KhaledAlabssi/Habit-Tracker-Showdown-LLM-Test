@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habit Tracker</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>&#9989;</text></svg>">
+<script>
+  /* Apply the saved theme before first paint so a dark-mode user never sees a white
+     flash. Duplicates the storage key from js/storage.js on purpose: this has to run
+     before any other script loads. Kept deliberately tiny and failure-tolerant. */
+  (function () {
+    var theme = null;
+    try {
+      var saved = JSON.parse(window.localStorage.getItem('habit-tracker:v1'));
+      if (saved && (saved.theme === 'light' || saved.theme === 'dark')) theme = saved.theme;
+    } catch (err) { /* unreadable storage: fall through to the system preference */ }
+
+    if (!theme) {
+      var mql = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      theme = mql && mql.matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <div class="app-title">
+      <h1>Habit Tracker</h1>
+      <p class="tagline">The last 14 days, at a glance.</p>
+    </div>
+    <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false">
+      <span id="theme-toggle-icon" aria-hidden="true">&#9789;</span>
+      <span id="theme-toggle-label">Dark mode</span>
+    </button>
+  </header>
+
+  <p id="storage-warning" class="banner" role="status" hidden>
+    This browser is blocking local storage, so your habits will disappear when you close
+    the tab. Try opening the page over a local server, or allow site data for this page.
+  </p>
+
+  <section class="panel" aria-labelledby="add-heading">
+    <h2 id="add-heading" class="panel-heading">Add a habit</h2>
+
+    <form id="add-form" class="habit-form" novalidate>
+      <div class="field field-name">
+        <label for="add-name">Name</label>
+        <input type="text" id="add-name" name="name" maxlength="60" autocomplete="off"
+               placeholder="e.g. Read 20 pages" aria-describedby="add-name-error">
+        <p class="field-error" id="add-name-error" role="alert"></p>
+      </div>
+
+      <fieldset class="field field-colour">
+        <legend>Colour</legend>
+        <!-- swatch radios are injected by render.js from js/palette.js -->
+        <div class="swatches" id="add-colours"></div>
+        <p class="field-error" id="add-colour-error" role="alert"></p>
+      </fieldset>
+
+      <div class="field field-target">
+        <label for="add-target">Target days / week</label>
+        <input type="number" id="add-target" name="target" min="1" max="7" step="1"
+               inputmode="numeric" value="3" aria-describedby="add-target-error">
+        <p class="field-error" id="add-target-error" role="alert"></p>
+      </div>
+
+      <div class="field field-submit">
+        <button type="submit" class="btn btn-primary">Add habit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel toolbar" aria-label="Filters and weekly summary">
+    <div class="filters">
+      <div class="filter">
+        <label for="filter-colour">Colour</label>
+        <!-- options are injected by render.js -->
+        <select id="filter-colour"></select>
+      </div>
+
+      <label class="filter filter-check" for="filter-behind">
+        <input type="checkbox" id="filter-behind">
+        <span>Behind target only</span>
+      </label>
+
+      <button type="button" id="clear-filters" class="btn btn-ghost btn-small" hidden>
+        Clear filters
+      </button>
+    </div>
+
+    <p class="summary" id="summary" role="status"></p>
+  </section>
+
+  <section class="grid-section" aria-label="Habit grid">
+    <div class="empty-state" id="empty-state" hidden>
+      <p class="empty-title">No habits yet</p>
+      <p class="empty-body">
+        Add your first habit above &mdash; give it a name, a colour and a target of
+        1&ndash;7 days a week. Its last 14 days will show up here.
+      </p>
+    </div>
+
+    <div class="empty-state" id="no-matches" hidden>
+      <p class="empty-title">No habits match these filters</p>
+      <p class="empty-body">Nothing here fits the colour and target filters you picked.</p>
+      <button type="button" id="clear-filters-empty" class="btn btn-ghost btn-small">
+        Clear filters
+      </button>
+    </div>
+
+    <div class="grid-scroll" id="grid-scroll" hidden>
+      <div class="grid" id="grid">
+        <div class="grid-row grid-head" id="grid-head"></div>
+        <div id="habit-rows"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>
+      Everything is stored in this browser only. Streak = consecutive days ending today,
+      or yesterday if today is not ticked yet.
+    </p>
+  </footer>
+
+</div>
+
+
+<dialog id="edit-dialog" class="dialog" aria-labelledby="edit-heading">
+  <form id="edit-form" class="habit-form dialog-form" novalidate>
+    <h2 id="edit-heading" class="dialog-heading">Edit habit</h2>
+
+    <div class="field field-name">
+      <label for="edit-name">Name</label>
+      <input type="text" id="edit-name" name="name" maxlength="60" autocomplete="off"
+             aria-describedby="edit-name-error">
+      <p class="field-error" id="edit-name-error" role="alert"></p>
+    </div>
+
+    <fieldset class="field field-colour">
+      <legend>Colour</legend>
+      <div class="swatches" id="edit-colours"></div>
+      <p class="field-error" id="edit-colour-error" role="alert"></p>
+    </fieldset>
+
+    <div class="field field-target">
+      <label for="edit-target">Target days / week</label>
+      <input type="number" id="edit-target" name="target" min="1" max="7" step="1"
+             inputmode="numeric" aria-describedby="edit-target-error">
+      <p class="field-error" id="edit-target-error" role="alert"></p>
+    </div>
+
+    <p class="dialog-note">Renaming or recolouring keeps all of this habit's history.</p>
+
+    <div class="dialog-actions">
+      <button type="button" id="edit-cancel" class="btn btn-ghost">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save changes</button>
+    </div>
+  </form>
+</dialog>
+
+
+<dialog id="delete-dialog" class="dialog" aria-labelledby="delete-heading">
+  <div class="dialog-form">
+    <h2 id="delete-heading" class="dialog-heading">Delete habit</h2>
+    <p class="dialog-body">
+      Delete <strong id="delete-name"></strong>?
+      <span id="delete-count"></span>
+      This cannot be undone.
+    </p>
+    <div class="dialog-actions">
+      <button type="button" id="delete-cancel" class="btn btn-ghost">Cancel</button>
+      <button type="button" id="delete-confirm" class="btn btn-danger">Delete habit</button>
+    </div>
+  </div>
+</dialog>
+
+
+<script src="js/palette.js"></script>
+<script src="js/dates.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

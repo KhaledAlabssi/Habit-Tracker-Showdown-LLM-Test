@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Habit Tracker</h1>
+    <div class="header-controls">
+      <button id="theme-toggle" class="btn-icon" title="Toggle theme">&#9788;</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Filters -->
+    <section class="filters">
+      <div class="filter-group">
+        <label for="color-filter">Filter by colour:</label>
+        <select id="color-filter">
+          <option value="all">All colours</option>
+        </select>
+      </div>
+      <button id="show-behind-btn" class="btn-small">Show only behind target</button>
+    </section>
+
+    <!-- Add Habit Form -->
+    <section class="add-habit">
+      <h2>Add New Habit</h2>
+      <form id="add-habit-form" class="habit-form">
+        <div class="form-group">
+          <label for="habit-name">Name</label>
+          <input type="text" id="habit-name" placeholder="Enter habit name" required>
+          <span class="error-msg" id="name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="habit-colour">Colour</label>
+          <select id="habit-colour" required>
+            <option value="" disabled selected>Choose a colour</option>
+            <option value="#e74c3c">Red</option>
+            <option value="#e67e22">Orange</option>
+            <option value="#f1c40f">Yellow</option>
+            <option value="#2ecc71">Green</option>
+            <option value="#1abc9c">Teal</option>
+            <option value="#3498db">Blue</option>
+            <option value="#9b59b6">Purple</option>
+            <option value="#e91e63">Pink</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="habit-target">Target days per week (1-7)</label>
+          <input type="number" id="habit-target" min="1" max="7" value="3" required>
+          <span class="error-msg" id="target-error"></span>
+        </div>
+        <button type="submit" class="btn-primary">Add Habit</button>
+      </form>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary">
+      <h2>Weekly Summary</h2>
+      <div id="summary-content">
+        <p class="empty-state">No habits yet. Add one to get started!</p>
+      </div>
+    </section>
+
+    <!-- Habits Grid -->
+    <section class="habits-grid">
+      <h2>My Habits</h2>
+      <div id="habits-list" class="habits-list">
+        <p class="empty-state">No habits yet. Add one to get started!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Habit Modal -->
+  <div id="add-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="add-modal-title">Add New Habit</h2>
+      <form id="modal-add-form" class="habit-form">
+        <div class="form-group">
+          <label for="modal-habit-name">Name</label>
+          <input type="text" id="modal-habit-name" placeholder="Enter habit name" required>
+          <span class="error-msg" id="modal-name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="modal-habit-colour">Colour</label>
+          <select id="modal-habit-colour" required>
+            <option value="" disabled selected>Choose a colour</option>
+            <option value="#e74c3c">Red</option>
+            <option value="#e67e22">Orange</option>
+            <option value="#f1c40f">Yellow</option>
+            <option value="#2ecc71">Green</option>
+            <option value="#1abc9c">Teal</option>
+            <option value="#3498db">Blue</option>
+            <option value="#9b59b6">Purple</option>
+            <option value="#e91e63">Pink</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="modal-habit-target">Target days per week (1-7)</label>
+          <input type="number" id="modal-habit-target" min="1" max="7" value="3" required>
+          <span class="error-msg" id="modal-target-error"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Add Habit</button>
+          <button type="button" id="modal-cancel" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Habit Modal -->
+  <div id="edit-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="edit-modal-title">Edit Habit</h2>
+      <form id="modal-edit-form" class="habit-form">
+        <input type="hidden" id="edit-habit-id">
+        <div class="form-group">
+          <label for="edit-habit-name">Name</label>
+          <input type="text" id="edit-habit-name" required>
+          <span class="error-msg" id="edit-name-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="edit-habit-colour">Colour</label>
+          <select id="edit-habit-colour" required>
+            <option value="#e74c3c">Red</option>
+            <option value="#e67e22">Orange</option>
+            <option value="#f1c40f">Yellow</option>
+            <option value="#2ecc71">Green</option>
+            <option value="#1abc9c">Teal</option>
+            <option value="#3498db">Blue</option>
+            <option value="#9b59b6">Purple</option>
+            <option value="#e91e63">Pink</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-habit-target">Target days per week (1-7)</label>
+          <input type="number" id="edit-habit-target" min="1" max="7" required>
+          <span class="error-msg" id="edit-target-error"></span>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Save Changes</button>
+          <button type="button" id="edit-modal-cancel" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal">
+    <div class="modal-content modal-delete">
+      <h2>Confirm Delete</h2>
+      <p id="delete-habit-name">Are you sure you want to delete this habit?</p>
+      <div class="modal-actions">
+        <button type="button" id="delete-confirm" class="btn-danger">Delete</button>
+        <button type="button" id="delete-cancel" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
