@@ -1,6 +1,6 @@
 # Habit Tracker Showdown | One Prompt, Four AI Models
 
-Companion repo for the video: **[VIDEO TITLE]** → [YouTube link]
+Companion repo for the video: **Free Local AI vs Claude Opus 5 | How Close Are We?** → [YouTube link](https://youtu.be/VaPdy5gNBDs).
 
 Five local LLMs and one frontier model were each given the **exact same prompt, in a single shot**, to build a complete habit-tracker web app in vanilla HTML/CSS/JS. No follow-ups, no edits, no fixes. Everything they produced is in this repo, **untouched — bugs included**.
 
